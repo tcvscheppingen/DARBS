@@ -1,20 +1,33 @@
 #!/bin/sh
-# Network block for dwmblocks: the connection that has the default route.
-# Click to set up connections with nmtui.
+
+# Show wifi 📶 and percent strength or 📡 if none.
+# Show 🌐 if connected to ethernet or ❎ if none.
+# Show 🔒 if a vpn connection is active
 
 case $BLOCK_BUTTON in
-    1) setsid -f "${TERMINAL:-st}" -e nmtui ;;
+	1) "$TERMINAL" -e nmtui; pkill -RTMIN+4 dwmblocks ;;
+	3) notify-send "🌐 Internet module" "\- Click to connect
+󰖪: wifi disabled
+󱚵: no wifi connection
+󰖩: wifi connection with quality
+: no ethernet
+󰈀: ethernet working
+󱚿: vpn is active
+" ;;
+	6) setsid -f "$TERMINAL" -e "$EDITOR" "$0" ;;
 esac
 
-dev=$(ip route show default 2> /dev/null | awk '{ print $5; exit }')
-
-if [ -z "$dev" ]; then
-    echo 'wifi down'
-elif [ -d "/sys/class/net/$dev/wireless" ]; then
-    ssid=$(nmcli -g GENERAL.CONNECTION device show "$dev" 2> /dev/null)
-    # /proc/net/wireless gives the link quality out of 70
-    signal=$(awk -v dev="$dev:" '$1 == dev { printf "%d", $3 * 100 / 70 }' /proc/net/wireless)
-    echo "wifi ${ssid:-$dev} ${signal:-0}%"
-else
-    echo "eth $dev"
+# Wifi
+if [ "$(cat /sys/class/net/w*/operstate 2>/dev/null)" = 'up' ] ; then
+	wifiicon="$(awk '/^\s*w/ { print "󰖩", int($3 * 100 / 70) "% " }' /proc/net/wireless)"
+elif [ "$(cat /sys/class/net/w*/operstate 2>/dev/null)" = 'down' ] ; then
+	[ "$(cat /sys/class/net/w*/flags 2>/dev/null)" = '0x1003' ] && wifiicon="📡 " || wifiicon="❌ "
 fi
+
+# Ethernet
+[ "$(cat /sys/class/net/e*/operstate 2>/dev/null)" = 'up' ] && ethericon="🌐" || ethericon="❎"
+
+# TUN
+[ -n "$(cat /sys/class/net/tun*/operstate 2>/dev/null)" ] && tunicon=" 🔒"
+
+printf " %s%s\n" "$wifiicon" "$tunicon"

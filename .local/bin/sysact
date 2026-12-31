@@ -1,13 +1,14 @@
 #!/bin/sh
 
-# A dmenu wrapper script for system functions.
+# Power menu (Mod+BackSpace in dwm)
 export WM="dwm"
-case "$(readlink -f /sbin/init)" in
-	*systemd*) ctl='systemctl' ;;
-	*) ctl='loginctl' ;;
-esac
+if [ -d /run/systemd/system ]; then
+	ctl='systemctl'
+else
+	ctl='loginctl'
+fi
 
-wmpid(){ # This function is needed if there are multiple instances of the window manager.
+wmpid(){ # the dwm this script was started from
 	tree="$(pstree -ps $$)"
 	tree="${tree#*$WM(}"
 	echo "${tree%%)*}"
