@@ -1,0 +1,4 @@
+#!/bin/sh
+# Recording block for dwmblocks: the icon dmenurecord sets while it records
+
+cat /tmp/recordingicon 2> /dev/null

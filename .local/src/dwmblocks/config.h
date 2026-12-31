@@ -1,6 +1,5 @@
-/* Blocks of the status bar. dwm's statuscmd patch sends clicks on a block to
- * its script with BLOCK_BUTTON set to the mouse button. "pkill -RTMIN+<signal>
- * dwmblocks" updates a block right away. Recompile with make after editing. */
+/* Clicks reach a block's script as $BLOCK_BUTTON. "pkill -RTMIN+<signal>
+ * dwmblocks" updates a block right away. */
 static const Block blocks[] = {
 	/*Icon*/	/*Command*/		/*Update Interval*/	/*Update Signal*/
 	{"",	"sb-network",	5,	4},

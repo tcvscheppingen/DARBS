@@ -107,35 +107,38 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha = 0.8;
+float alpha = 0.85;
 float alphaOffset = 0.0;
 float alphaUnfocus;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* Steel: neutral greys, cool accents */
-	"#1f1f1f",
-	"#c25d5d",
-	"#6fa392",
-	"#c4a35e",
-	"#5b8fc7",
-	"#8f7fc2",
-	"#5ea7b5",
-	"#c6c6c6",
-	"#5a5a5a",
-	"#d87272",
-	"#84b8a7",
-	"#d6b876",
-	"#74a5da",
-	"#a595d4",
-	"#78bcc9",
-	"#e8e8e8",
+	/* 8 normal colors */
+	"#282828", /* black   */
+	"#fb4934", /* red     */
+	"#b8bb26", /* green   */
+	"#fabd2f", /* yellow  */
+	"#83a598", /* blue    */
+	"#d3869b", /* magenta */
+	"#8ec07c", /* cyan    */
+	"#ebdbb2", /* white   */
+
+	/* 8 bright colors */
+	"#282828", /* black   */
+	"#fb4934", /* red     */
+	"#b8bb26", /* green   */
+	"#fabd2f", /* yellow  */
+	"#83a598", /* blue    */
+	"#d3869b", /* magenta */
+	"#8ec07c", /* cyan    */
+	"#ebdbb2", /* white   */
+
 	[255] = 0,
 	/* more colors can be added after 255 to use with DefaultXX */
-	"#c6c6c6", /* 256 -> cursor */
-	"#151515", /* 257 -> rev cursor*/
-	"#151515", /* 258 -> bg */
-	"#c6c6c6", /* 259 -> fg */
+	"#83a598", /* 256 -> cursor */
+	"#7c6f64", /* 257 -> rev cursor*/
+	"#282828", /* 258 -> bg */
+	"#ebdbb2", /* 259 -> fg */
 };
 
 
@@ -555,4 +558,3 @@ static char ascii_printable[] =
 	" !\"#$%&'()*+,-./0123456789:;<=>?"
 	"@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"
 	"`abcdefghijklmnopqrstuvwxyz{|}~";
-

@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# Locks the screen with Ly's login screen, or slock outside Ly, and
+# returns once it's unlocked. Like slock, it runs a command given as arguments
+# after locking (sysact uses that to lock before sleep).
+
+# Ly sets XDG_SEAT_PATH in the sessions it starts
+if [ -z "$XDG_SEAT_PATH" ] || ! command -v dm-tool > /dev/null; then
+	exec slock "$@"
+fi
+
+activevt() { cat /sys/class/tty/tty0/active; }
+
+# Ly shows its login screen on another VT. If ours isn't the active one,
+# the screen is already locked.
+vt="tty${XDG_VTNR:-$(activevt | sed 's/^tty//')}"
+if [ "$(activevt)" = "$vt" ]; then
+	dm-tool lock
+
+	# Give Ly 5 seconds to switch to its login screen. If it doesn't,
+	# lock with slock instead of leaving the screen unlocked.
+	i=0
+	while [ "$(activevt)" = "$vt" ]; do
+		[ "$i" -ge 50 ] && exec slock "$@"
+		sleep 0.1
+		i=$((i + 1))
+	done
+fi
+
+[ $# -gt 0 ] && "$@"
+
+# Back on our VT means it was unlocked
+while [ "$(activevt)" != "$vt" ]; do
+	sleep 0.5
+done
