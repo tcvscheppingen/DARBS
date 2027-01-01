@@ -24,7 +24,7 @@ ARCH_PACKAGES=(
     xss-lock xwallpaper unclutter dunst libnotify xcompmgr
     pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber libpulse
     xdg-desktop-portal-gtk lxqt-policykit
-    networkmanager network-manager-applet bluez bluez-utils blueman
+    networkmanager network-manager-applet bluez bluez-utils 
     maim slop xclip xdotool xdg-user-dirs xdg-utils brightnessctl playerctl psmisc bc file ffmpeg
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
     adwaita-icon-theme adwaita-cursors dconf
